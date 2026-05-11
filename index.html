@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuic Matematike</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <button id="fullscreen-btn" class="btn btn-secondary fullscreen-btn" type="button" aria-pressed="false">Ekran i Plotë</button>
+  <div class="app-shell">
+    <section id="start-screen" class="screen active">
+      <h1>Kuic Matematike</h1>
+      <p class="subtitle">Njësitë dhe Përpjestimet</p>
+      <button id="start-btn" class="btn btn-primary btn-large">Fillo</button>
+    </section>
+    <section id="rules-screen" class="screen">
+      <h1>Rregullat</h1>
+      <p class="rules-text">
+        Në këtë kuic do të zgjidhni 10 ushtrime në bazë të informacioneve që keni marrë orët e kaluara mbi temën "Njësitë dhe Përpjestimet".<br>Për secilin ushtrim do të keni 2.5 minuta për t'i zgjidhur.<br>Lexoni me kujdes problemin, përdorni kohën në mënyrë efikase, shikoni përgjigjen dhe kaloni te faqja tjetër vetëm pasi të ndaloni kohën ose pasi koha të mbarojë.
+      </p>
+      <button id="continue-btn" class="btn btn-primary">Vazhdo</button>
+    </section>
+    <section id="quiz-screen" class="screen">
+      <header class="quiz-header">
+        <div id="timer-display" class="timer-display">02:30</div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div id="problem-counter" class="problem-counter">Problema 1 / 10</div>
+      </header>
+      <main class="quiz-main">
+        <h2 id="problem-title">Problema 1</h2>
+        <p id="problem-text" class="problem-text">[Vendosni këtu tekstin e problemit]</p>
+        <p id="state-message" class="state-message" aria-live="polite">
+          Pritni deri sa të mbarojë koha ose shtypni "Ndalo Kohën" për të parë përgjigjen dhe për të kaluar më tej.
+        </p>
+      </main>
+      <footer class="quiz-controls">
+        <button id="pause-btn" class="btn btn-secondary">Ndalo Kohën</button>
+        <button id="answer-btn" class="btn btn-secondary" disabled>Trego Përgjigjen</button>
+        <button id="next-btn" class="btn btn-primary" disabled>Faqja Tjetër</button>
+      </footer>
+    </section>
+    <section id="end-screen" class="screen">
+      <h1>Kuici ka përfunduar</h1>
+      <button id="restart-btn" class="btn btn-primary btn-large">Përsërit Kuicin</button>
+    </section>
+  </div>
+  <div id="answer-modal" class="modal hidden" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="answer-modal-title">
+      <button id="close-modal-btn" class="modal-close" aria-label="Mbyll dritaren">×</button>
+      <h3 id="answer-modal-title">Përgjigjja</h3>
+      <div id="answer-text">[Vendosni këtu përgjigjen]</div>
+    </div>
+  </div>
+  <!-- Ndrysho pyetjet dhe përgjigjet këtu. -->
+  <section id="problem-bank" hidden>
+    <article class="problem-item">
+      <h4 class="problem-bank-title">Problema 1</h4>
+      <p class="problem-bank-question">Një kub me vëllim 850 cm³ dhe masë 1275 g. Gjeni dendësinë në g/cm³.</p>
+      <p class="problem-bank-answer">d = masë / vëllim = 1275 / 850 = 1.5 g/cm³</p>
+    </article>
+    <article class="problem-item">
+      <h4 class="problem-bank-title">Problema 2</h4>
+      <p class="problem-bank-question">Një kuti boje ka dendësi 2.40 kg/litër. Gjeni: Masën e 3.50 litrave bojë dhe sa litra bojë ka kutia, nëse masa e saj është 15 kg.</p>
+      <p class="problem-bank-answer">1) m = d × V = 2.40 × 3.50 = 8.40 kg.<br>2) V = m / d = 15 / 2.40 = 6.25 litra</p>
+    </article>
+    <article class="problem-item">
+      <h4 class="problem-bank-title">Problema 3</h4>
+      <p class="problem-bank-question">Shtatë metra litar kushtojnë 469 lekë. Gjeni çmimin e një metri litar.</p>
+      <p class="problem-bank-answer">Çmimi = 469 / 7 = 67 Lekë</p>
+    </article>
+    <article class="problem-item">
+      <h4 class="problem-bank-title">Problema 4</h4>
+      <p class="problem-bank-question">Xheni paguhet 11 400 lekë në një javë. Çdo javë, ajo punon 40 orë. Cila është norma e pagesës së saj për orë?</p>
+      <p class="problem-bank-answer">Norma e pagesës = 11 400 / 40 = 285 lekë/orë</p>
+    </article>
+    <article class="problem-item">
+      <h4 class="problem-bank-title">Problema 5</h4>
+      <p class="problem-bank-question">Uji zbrazet nga një depozite me shpejtesi 6,7 litra/s. Depozites i duhen 9 minuta që të zbrazet. Sa litra ujë ndodheshin në fillim në depozite?</p>
+      <p class="problem-bank-answer">V = 6,7 l/s × (9 × 60 s) = 6,7 × 540 = 3.618 litra</p>
+    </article>
+    <article class="problem-item">
+      <h4 class="problem-bank-title">Problema 6</h4>
+      <p class="problem-bank-question">Një makinë konsumon 12 litra naftë për 130 km. Cila është largesa që mund të përshkojë makina me 58 litra naftë? Sa litra naftë do i duhen makinës për një udhëtim 389 km? Sa është norma e konsumit të naftës në kilometra për litër?</p>
+      <p class="problem-bank-answer">1) 130 km → 12 litra<br>    x → 58 litra<br>    x = (130 × 58) / 12 = 7.540 / 12 = 628,3 km<br>2) 130 km → 12 litra<br>    389 km → x<br>    x = (389 × 12) / 130 = 4.668 / 130 = 35,9 litra<br>3) Norma e konsumit = 130 / 12 = 10,83 km/litër</p>
+    </article>
+    <article class="problem-item">
+      <h4 class="problem-bank-title">Problema 7</h4>
+      <p class="problem-bank-question">Një bllok i ngurtë prej betoni ka gjatësi dhe gjerësi 35,00 mm dhe lartësi 2,25 mm. Masa e tij eshtë 14,75 g. Gjeni dendësinë e betonit nga i cili përbëhet blloku. Përgjigjen jepeni në g/cm³. Sa blloqe mund të ndërtohen nga 1 kg i këtij materiali?</p>
+      <p class="problem-bank-answer">1) Gjetja e vëllimit<br>    35,00 mm = 3,500 cm<br>    2,25 mm = 0,225 cm<br>    V = 3,500 × 3,500 × 0,225 = 2,756 cm³<br>2) Dendësia<br>    d = m / V = 14,75 / 2,756 = 5,35 g/cm³<br>3) Numri i blloqeve nga 1 kg<br>    1 kg = 1000 g<br>    x = 1000 / 14,75 = 67,8 → 67 blloqe të plotë</p>
+    </article>
+    <article class="problem-item">
+      <h4 class="problem-bank-title">Problema 8</h4>
+      <p class="problem-bank-question">Një garë me stafeta ka katër etapa: 12 km, 8 km, 10 km dhe 6 km. Shpejtësia mesatare e vrapuesve fitues ishte 14,6 km/orë. Vrapuesit e vendit të dytë e mbaruan garën 4 minuta pas vrapuesve të parë. Sa kohë iu deshën vrapuesve të vendit të dytë të mbaronin garën?</p>
+      <p class="problem-bank-answer">1) Gjatësia totale e garës<br>    12 + 8 + 10 + 6 = 36 km<br>2) Koha e vrapuesve fitues<br>    t₁ = l / v = 36 / 14,6 = 2,466 orë = 2 orë e 27,9 minuta<br>3) Koha e vrapuesve të vendit të dytë<br>    4 minuta = 4/60 = 0,0667 orë<br>    t₂ = 2,466 + 0,0667 = 2,533 orë = 2 orë e 32 minuta</p>
+    </article>
+    <article class="problem-item">
+      <h4 class="problem-bank-title">Problema 9</h4>
+      <p class="problem-bank-question">Beni fiton 12 000 lekë në javë për 40 orë punë. Nëse Beni punon orë shtesë, ai paguhet 1,75 herë më shumë se norma standarde e punës së një ore. Sa paguhet Beni për 9 orë pune shtesë? Beni fitoi 19854 lekë javën e fundit. Sa orë shtesë punoi ai?</p>
+      <p class="problem-bank-answer">1) Norma standarde për orë<br>    12.000 / 40 = 300 lekë/orë<br>2) Norma për orë shtesë<br>    300 × 1,75 = 525 lekë/orë<br>3) Pagesa për 9 orë shtesë<br>    525 × 9 = 4.725 lekë<br>4) Orët shtesë javën e fundit<br>    Fitimi shtesë = 19.854 − 12.000 = 7.854 lekë<br>    Orët shtesë = 7.854 / 525 = 14,96 → 15 orë shtesë</p>
+    </article>
+    <article class="problem-item">
+      <h4 class="problem-bank-title">Problema 10</h4>
+      <p class="problem-bank-question">Gjurma e një këmbe luani eshtë afersisht rrethore, me diameter 20 cm. Luani peshon 1766 njutonë. Sa trysni ushtron njëra këmbë e luanit kur ai ka të gjitha kembët në tokë?</p>
+      <p class="problem-bank-answer">1) Sipërfaqja e një këmbe<br>    r = 10 cm = 0,10 m<br>    S = π × r² = π × 0,10² = 0,03142 m²<br>2) Forca mbi një këmbë<br>    F = 1766 / 4 = 441,5 N<br>3) Trysnia<br>    P = F / S = 441,5 / 0,03142 = 14.051 Pa</p>
+    </article>
+  </section>
+  <script src="script.js"></script>
+</body>
+</html>
